@@ -9,7 +9,7 @@ export default function Accesorios() {
     {
       img: "/PESADOS-JPG/abrazaderasemi.png",
       titulo: "ABRAZADERAS SEMICURVA",
-      pdf: "/catalogos/PESADOS/Abrazaderas semicurva 22-10-26.pdf",
+      pdf: "/catalogos/PESADOS/Abrazaderas  Semicurva 16-12-26.pdf",
     },
        {
       img: "/PESADOS-JPG/abrazaderascurva.jpg",

@@ -9,12 +9,12 @@ export default function Accesorios() {
     {
       img: "/PESADOS-JPG/campanas.png",
       titulo: "CAMPANAS",
-      pdf: "/catalogos/PESADOS/mazas/Campanas 16-11-26.pdf",
+      pdf: "/catalogos/PESADOS/mazas/Campanas 16-12-26.pdf",
     },
        {
       img: "/PESADOS-JPG/mazas.png",
       titulo: "MAZAS",
-      pdf: "/catalogos/PESADOS/mazas/Mazas 28-08-26.pdf",
+      pdf: "/catalogos/PESADOS/mazas/Mazas 17-12-26.pdf",
     },
     {
       img: "/PESADOS-JPG/guardapolvo.png",

@@ -63,7 +63,7 @@ export default function Accesorios() {
       {
       img: "/AIRE-JPG/valvularelay.png",
       titulo: "Válvulas de control y relay",
-      pdf: "/catalogos/AIRE/valvulas/Valvulas control y relay 18-05-26.pdf",
+      pdf: "/catalogos/AIRE/valvulas/Valvulas control y relay 17-12-26.pdf",
     },
   ]
 

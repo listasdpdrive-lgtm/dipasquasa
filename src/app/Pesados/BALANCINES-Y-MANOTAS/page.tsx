@@ -9,7 +9,7 @@ export default function Accesorios() {
     {
       img: "/PESADOS-JPG/balancines.png",
       titulo: "BALANCINES",
-      pdf: "/catalogos/PESADOS/m/Balancin 22-05-26.pdf",
+      pdf: "/catalogos/PESADOS/m/Balancin 17-12-26.pdf",
     },
       {
       img: "/PESADOS-JPG/barqui.png",
@@ -24,7 +24,7 @@ export default function Accesorios() {
       {
       img: "/PESADOS-JPG/manotas.png",
       titulo: "MANOTAS",
-      pdf: "/catalogos/PESADOS/m/Manotas 22-05-26.pdf",
+      pdf: "/catalogos/PESADOS/m/Manotas 17-12-26.pdf",
     },
      {
       img: "/PESADOS-JPG/suspneu.png",

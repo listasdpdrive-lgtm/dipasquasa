@@ -10,7 +10,7 @@ export default function Accesorios() {
     {
       img: "/PESADOS-JPG/hojas-elastico.png",
       titulo: "PAQUETES ELASTICO",
-      pdf: "/catalogos/PESADOS/hojas/Paquetes de elastico 21-05-26.pdf",
+      pdf: "/catalogos/PESADOS/hojas/Paquetes de elastico 16-12-26.pdf",
     },
     {
       img: "/PESADOS-JPG/hojasela.png",

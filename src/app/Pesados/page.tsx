@@ -124,7 +124,7 @@ export default function Accesorios() {
     },{
       img: "/PESADOS-JPG/rulemanes.png",
       titulo: "RULEMANES",
-      pdf: "/catalogos/PESADOS/Rulemanes 11-06-26.pdf",
+      pdf: "/catalogos/PESADOS/Rulemanes 16-12-26.pdf",
     },{
       img: "/PESADOS-JPG/separadores.png",
       titulo: "SEPARADORES ARTILLEROS",

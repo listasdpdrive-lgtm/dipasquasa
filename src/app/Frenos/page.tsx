@@ -21,7 +21,7 @@ export default function Accesorios() {
     {
       img: "/frenos/remaches.png",
       titulo: "REMACHES",
-      pdf: "/catalogos/FRENOS/Remaches 21-05-26.pdf",
+      pdf: "/catalogos/FRENOS/Remaches 17-12-26.pdf",
     },
      {
       img: "/frenos/rodillos.png",

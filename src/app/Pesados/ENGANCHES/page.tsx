@@ -14,12 +14,12 @@ export default function Accesorios() {
     {
       img: "/PESADOS-JPG/enganche.png",
       titulo: "ENGANCHE PARA SEMIRREMOLQUE",
-      pdf: "/catalogos/PESADOS/enganches/Enganche para semiremolque 22-05-26.pdf",
+      pdf: "/catalogos/PESADOS/enganches/Enganche para semiremolque 17-12-26.pdf",
     },
     {
       img: "/PESADOS-JPG/patas.png",
       titulo: "PATAS DE APOYO U REPARACIONES",
-      pdf: "/catalogos/PESADOS/enganches/Patas de apoyo y reparaciones 20-11-26.pdf",
+      pdf: "/catalogos/PESADOS/enganches/Patas de apoyo y reparaciones 17-12-26.pdf",
     },
     
   ]
