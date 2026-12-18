@@ -53,7 +53,7 @@ export default function Accesorios() {
     {
       img: "/AIRE-JPG/valvulaprotectora.png",
       titulo: "Válvulas protectoras",
-      pdf: "/catalogos/AIRE/valvulas/Valvula protectora de presión 23-05-26.pdf",
+      pdf: "/catalogos/AIRE/valvulas/Valvula protectora de presión 18-12-26.pdf",
     },
     {
       img: "/AIRE-JPG/valvulasuspencion.png",

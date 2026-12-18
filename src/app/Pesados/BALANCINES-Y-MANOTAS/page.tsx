@@ -26,6 +26,11 @@ export default function Accesorios() {
       titulo: "MANOTAS",
       pdf: "/catalogos/PESADOS/m/Manotas 17-12-26.pdf",
     },
+          {
+      img: "/PESADOS-JPG/manotaselastico.png",
+      titulo: "MANOTAS DE ELASTICO",
+      pdf: "/catalogos/PESADOS/m/Manotas de elastico 16-12-26.pdf",
+    },
      {
       img: "/PESADOS-JPG/suspneu.png",
       titulo: "MANOTAS DE SUSPENSIÓN NEUMÁTICA SALTO",
