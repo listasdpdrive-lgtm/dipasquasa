@@ -5,7 +5,6 @@ import "./globals.css"
 import VercelAnalytics from "@/components/VercelAnalytics"
 import GoogleAnalytics from "@/components/google-analytics"
 import { Analytics } from "@vercel/analytics/react"
-import RegisterSW from "@/components/RegisterSW"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,21 +20,24 @@ const workSans = Work_Sans({
   weight: ["400", "500", "600", "700", "800"],
 })
 
+const gaMeasurementId = process.env.GA_MEASUREMENT_ID?.trim()
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 5, // Cambiado a 5 por accesibilidad, 1 bloquea el zoom del usuario
-  themeColor: "#e31f26", // Usando el rojo de tu logo para la barra del navegador
+  maximumScale: 5,
+  themeColor: "#e31f26",
 }
 
 export const metadata: Metadata = {
-  // IMPORTANTE: Cambia esto por tu dominio real exacto
-  metadataBase: new URL("https://www.dipasquasa.com"), 
-  
+  metadataBase: new URL("https://www.dipasquasa.com"),
+
   title: "Di Pasqua - Soluciones Integrales en Transporte pesado",
-  description: "Más de 60 años liderando en el sector del transporte. Reparaciones, venta de semis y repuestos con la confianza de la experiencia.",
-  keywords: "transporte, reparación, semis, repuestos, Di Pasqua, Mendoza, Argentina, camiones, mantenimiento, servicio técnico",
-  
+  description:
+    "Más de 60 años liderando en el sector del transporte. Reparaciones, venta de semis y repuestos con la confianza de la experiencia.",
+  keywords:
+    "transporte, reparación, semis, repuestos, Di Pasqua, Mendoza, Argentina, camiones, mantenimiento, servicio técnico",
+
   authors: [{ name: "Di Pasqua" }],
   creator: "Di Pasqua",
   publisher: "Di Pasqua",
@@ -43,16 +45,8 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
 
   icons: {
-    // El navegador usará el SVG por defecto. 
-    // Google Search usará el primero que encuentre que sea cuadrado y de calidad.
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/logoL.png", sizes: "192x192", type: "image/png" },
-    ],
-    // El Apple Touch Icon es fundamental para Google Search en móviles
-    apple: [
-      { url: "/logoL.png", sizes: "192x192", type: "image/png" },
-    ],
+    icon: [{ url: "/logoL.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/logoL.png", sizes: "192x192", type: "image/png" }],
   },
 
   openGraph: {
@@ -64,17 +58,12 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/dipasqua-logo.png",
+        url: "/logoL.png",
         width: 1200,
         height: 630,
         alt: "Di Pasqua",
       },
     ],
-  },
-
-  // Esto ayuda a que Google verifique la propiedad más rápido
-  verification: {
-    google: "tu-codigo-de-verificacion", 
   },
 }
 
@@ -89,12 +78,8 @@ export default function RootLayout({
       className={`${inter.variable} ${workSans.variable} antialiased`}
     >
       <body className="font-sans bg-white">
-        <RegisterSW />
-
-        {process.env.NODE_ENV === "production" && (
-          <GoogleAnalytics
-            measurementId={process.env.GA_MEASUREMENT_ID || ""}
-          />
+        {process.env.NODE_ENV === "production" && gaMeasurementId && (
+          <GoogleAnalytics measurementId={gaMeasurementId} />
         )}
 
         {children}

@@ -20,7 +20,6 @@ import {
   ChevronRight,
   CircleHelp,
   CircleDollarSign,
-  BellRing,
   Download,
   Mail,
   FileText,
@@ -93,15 +92,16 @@ function normalizeField(field: string) {
     .replace(/[^a-z0-9]/g, "")
 }
 
-function decodeApplicationServerKey(value: string) {
-  const padded = value.padEnd(value.length + ((4 - (value.length % 4)) % 4), "=")
-  const binary = window.atob(padded.replace(/-/g, "+").replace(/_/g, "/"))
-  return Uint8Array.from(binary, (character) => character.charCodeAt(0))
-}
-
 function DataFields({ fields }: { fields: Record<string, string> }) {
+  const hiddenFields = new Set([
+    "password",
+    "nombre",
+    "username",
+    "usuario",
+    "ultimaFechaRemito",
+  ].map(normalizeField))
   const entries = Object.entries(fields).filter(
-    ([field]) => field.toLowerCase() !== "password"
+    ([field]) => !hiddenFields.has(normalizeField(field))
   )
 
   if (!entries.length) {
@@ -477,9 +477,6 @@ export default function CuentaClientePage({
   const [error, setError] = useState("")
   const [isLoading, setIsLoading] = useState(() => !getCachedClientAccountData())
   const [isLoggingOut, setIsLoggingOut] = useState(false)
-  const [notificationPermission, setNotificationPermission] = useState<NotificationPermission | "unsupported">("default")
-  const [isPushSubscribed, setIsPushSubscribed] = useState(false)
-  const [notificationMessage, setNotificationMessage] = useState("")
   const [searchTerm, setSearchTerm] = useState("")
   const router = useRouter()
 
@@ -551,160 +548,6 @@ export default function CuentaClientePage({
           value.trim() !== ""
       )?.[1] as string | undefined)
     : undefined
-  const numericAccountLimit = parseAccountAmount(accountLimit)
-  const limitUsage =
-    accountBalance?.complete &&
-    numericAccountLimit !== null &&
-    numericAccountLimit !== undefined &&
-    numericAccountLimit > 0
-      ? accountBalance.amount / numericAccountLimit
-      : null
-  const limitStatus = limitUsage === null || limitUsage < 0.8
-    ? null
-    : limitUsage >= 1 ? "exceeded" : "near"
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !("Notification" in window)) {
-      setNotificationPermission("unsupported")
-      return
-    }
-    setNotificationPermission(Notification.permission)
-  }, [])
-
-  useEffect(() => {
-    if (notificationPermission !== "granted" || !("serviceWorker" in navigator)) return
-    void navigator.serviceWorker.ready
-      .then(async (registration) => setIsPushSubscribed(Boolean(await registration.pushManager.getSubscription())))
-      .catch(() => setIsPushSubscribed(false))
-  }, [notificationPermission])
-
-  useEffect(() => {
-    if (!data || limitStatus) return
-    const accountId = data.account.cuit || data.account.username || accountName
-    try {
-      window.localStorage.removeItem(`cuenta-limit-notification:${accountId}`)
-    } catch {
-      // El almacenamiento puede estar deshabilitado en algunos navegadores.
-    }
-  }, [accountName, data, limitStatus])
-
-  useEffect(() => {
-    if (!data || !limitStatus || notificationPermission !== "granted") return
-
-    const accountId = data.account.cuit || data.account.username || accountName
-    const storageKey = `cuenta-limit-notification:${accountId}`
-    try {
-      if (window.localStorage.getItem(storageKey) === limitStatus) return
-      window.localStorage.setItem(storageKey, limitStatus)
-    } catch {
-      // Si el almacenamiento está bloqueado, se prioriza mostrar el aviso.
-    }
-
-    const title = limitStatus === "exceeded"
-      ? "Superaste el límite de tu cuenta"
-      : "Estás cerca del límite de tu cuenta"
-    const body = `Tu saldo pendiente representa ${new Intl.NumberFormat("es-AR", { style: "percent", maximumFractionDigits: 0 }).format(limitUsage ?? 0)} del límite de crédito.`
-    if ("serviceWorker" in navigator) {
-      void navigator.serviceWorker.ready
-        .then((registration) => registration.showNotification(title, {
-          body,
-          icon: "/logoC.png",
-          badge: "/logoC.png",
-          data: { url: "/cliente/cuenta" },
-        }))
-        .catch(() => new Notification(title, { body, icon: "/logoC.png" }))
-    } else {
-      new Notification(title, { body, icon: "/logoC.png" })
-    }
-  }, [accountName, data, limitStatus, limitUsage, notificationPermission])
-
-  const enableNotifications = async (): Promise<boolean> => {
-    if (!("Notification" in window)) {
-      setNotificationPermission("unsupported")
-      return false
-    }
-    const permission = await Notification.requestPermission()
-    setNotificationPermission(permission)
-    if (permission !== "granted") return false
-    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
-      setNotificationMessage("Este navegador no admite notificaciones push en segundo plano.")
-      return false
-    }
-    try {
-      const keyResponse = await fetch("/api/cliente/notificaciones")
-      const keyData = await keyResponse.json()
-      if (!keyResponse.ok) throw new Error(keyData.error || "No se pudo iniciar la suscripcion push.")
-      const registration = await navigator.serviceWorker.ready
-      const subscription = await registration.pushManager.getSubscription() || await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: decodeApplicationServerKey(keyData.publicKey),
-      })
-      const saveResponse = await fetch("/api/cliente/notificaciones", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(subscription),
-      })
-      const saveData = await saveResponse.json()
-      if (!saveResponse.ok) throw new Error(saveData.error || "No se pudo registrar este dispositivo.")
-      setIsPushSubscribed(true)
-      setNotificationMessage("Este dispositivo quedo suscrito para recibir avisos push.")
-      return true
-    } catch (subscribeError) {
-      setNotificationMessage(subscribeError instanceof Error ? subscribeError.message : "No se pudo activar el push.")
-      return false
-    }
-  }
-
-  const sendTestNotification = async () => {
-    let permission = notificationPermission
-    if (permission !== "granted") {
-      permission = await Notification.requestPermission()
-      setNotificationPermission(permission)
-    }
-    if (permission !== "granted") return
-
-    const title = "Notificación de prueba"
-    const body = "Las notificaciones de tu cuenta están funcionando en este dispositivo."
-    if ("serviceWorker" in navigator) {
-      const registration = await navigator.serviceWorker.ready
-      await registration.showNotification(title, {
-        body,
-        icon: "/logoC.png",
-        badge: "/logoC.png",
-      })
-    } else {
-      new Notification(title, { body, icon: "/logoC.png" })
-    }
-  }
-  const sendPushTest = async (
-    closedWebTest = false,
-    delaySeconds = 0,
-    limitStatus: "near" | "exceeded" | null = null
-  ) => {
-    if (notificationPermission !== "granted" || !isPushSubscribed) {
-      if (!(await enableNotifications())) return
-    }
-    setNotificationMessage(closedWebTest && delaySeconds > 0
-      ? `El push se enviara en ${delaySeconds} segundos. Cierra esta pestana ahora.`
-      : "")
-    try {
-      const response = await fetch("/api/cliente/notificaciones/prueba", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ closedWebTest, delaySeconds, limitStatus }),
-      })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || "No se pudo enviar la prueba push.")
-      setNotificationMessage(limitStatus
-        ? "Alerta simulada enviada. No se modifico el saldo real de la cuenta."
-        : closedWebTest
-          ? "El servidor envio el push de prueba."
-        : "Push de prueba enviado al servidor para este dispositivo.")
-    } catch (testError) {
-      setNotificationMessage(testError instanceof Error ? testError.message : "No se pudo enviar la prueba push.")
-    }
-  }
-
   const monthlyReceiptTotals = data
     ? getMonthlyReceiptTotals(data.remitos, data.recibos)
     : []
@@ -866,78 +709,6 @@ export default function CuentaClientePage({
                         </div>
                       </div>
                     </section>
-
-                    {limitUsage !== null && limitUsage >= 0.8 && (
-                      <aside
-                        role="status"
-                        className={`flex items-start gap-3 rounded-2xl border p-4 ${limitUsage >= 1 ? "border-red-200 bg-red-50 text-red-800" : "border-amber-200 bg-amber-50 text-amber-900"}`}
-                      >
-                        <BellRing size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
-                        <div>
-                          <p className="font-semibold">
-                            {limitUsage >= 1
-                              ? "Alcanzaste o superaste el límite de tu cuenta"
-                              : "Estás cerca del límite de tu cuenta"}
-                          </p>
-                          <p className="mt-1 text-sm">
-                            Tu saldo pendiente representa {new Intl.NumberFormat("es-AR", { style: "percent", maximumFractionDigits: 0 }).format(limitUsage)} del límite de crédito.
-                            {limitUsage >= 1
-                              ? " Contactanos para revisar tu cuenta."
-                              : " Te avisamos para que puedas anticiparte."}
-                          </p>
-                        </div>
-                      </aside>
-                    )}
-
-                    {notificationPermission !== "unsupported" && (
-                      <section className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-                        <div>
-                          <p className="font-semibold text-slate-900">Avisos de límite en este dispositivo</p>
-                          <p className="mt-1 text-sm text-slate-500">
-                            {notificationPermission === "granted"
-                              ? "Recibirás un aviso al abrir tu cuenta si el saldo está cerca o supera el límite."
-                              : "Activa las notificaciones para recibir un aviso al consultar tu cuenta."}
-                          </p>
-                        </div>
-                        {notificationMessage && <p role="status" className="mt-1 text-sm font-medium text-slate-700">{notificationMessage}</p>}
-                        <div className="flex flex-wrap gap-2">
-                          {(notificationPermission !== "granted" || !isPushSubscribed) && (
-                            <button
-                              type="button"
-                              onClick={() => void enableNotifications()}
-                              disabled={notificationPermission === "denied"}
-                              className="shrink-0 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                              {notificationPermission === "denied" ? "Permiso bloqueado en el navegador" : "Activar notificaciones"}
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => void sendPushTest(true, 15)}
-                            disabled={notificationPermission === "denied"}
-                            className="shrink-0 rounded-xl border border-blue-300 px-4 py-2.5 text-sm font-semibold text-blue-800 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
-                          >
-                            Probar con la web cerrada
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => void sendPushTest(true, 15, "exceeded")}
-                            disabled={notificationPermission === "denied"}
-                            className="shrink-0 rounded-xl border border-red-300 px-4 py-2.5 text-sm font-semibold text-red-800 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
-                          >
-                            Simular aviso de límite superado
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => void sendPushTest()}
-                            disabled={notificationPermission === "denied"}
-                            className="shrink-0 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
-                          >
-                            Enviar notificación de prueba
-                          </button>
-                        </div>
-                      </section>
-                    )}
 
                     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                       <div className="mb-5">
