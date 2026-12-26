@@ -48,7 +48,7 @@ export default function Accesorios() {
     {
       img: "/PESADOS-JPG/arogiratorios.png",
       titulo: "AROS GIRATORIOS",
-      pdf: "/catalogos/PESADOS/aros/Aros giratorios 22-05-26.pdf",
+      pdf: "/catalogos/PESADOS/aros/Aros giratorios 26-12-26.pdf",
     },
     {
       img: "/PESADOS-JPG/ejes.png",
