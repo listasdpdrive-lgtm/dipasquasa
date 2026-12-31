@@ -14,7 +14,7 @@ export default function Accesorios() {
     {
       img: "/AIRE-JPG/mangueragoma.png",
       titulo: "Manguera de goma",
-      pdf: "/catalogos/AIRE/mangueras/Manguera de goma 14-05-26.pdf",
+      pdf: "/catalogos/AIRE/mangueras/Manguera de goma 31-12-26.pdf",
     },
     {
       img: "/AIRE-JPG/piliamida.png",

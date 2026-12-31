@@ -19,7 +19,7 @@ export default function Accesorios() {
     {
       img: "/carrier/motor.png",
       titulo: "MOTOR EN GENERAL",
-      pdf: "/catalogos/CARRIER/x/Motor general x2100 22-10-26.pdf",
+      pdf: "/catalogos/CARRIER/x/Motor general x2100 31-12-26.pdf",
     },
     {
       img: "/carrier/filtroX.jpg",

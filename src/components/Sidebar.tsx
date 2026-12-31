@@ -9,22 +9,22 @@ import { useRouter, usePathname } from "next/navigation"
 
 const NAVIGATION_ITEMS = [
 { href: "/", label: "Inicio" },
-{ pdf: "/catalogos/ACCESORIOS/Accesorios  13-10-26", label: "Accesorios" },
+{ pdf: "/catalogos/ACCESORIOS/Accesorios  31-12-26.pdf", label: "Accesorios" },
 { href: "/Aire", label: "Aire" },
 { href: "/AST-PRA", label: "AST-PRA" },
 { href: "/Buloneria", label: "Bulonería" },
 { href: "/carrier", label: "Carrier" },
 { href: "/Electricidad", label: "Electricidad" },
 { href: "/Elemento_amarre", label: "Elementos de Amarre" },
-{ pdf: "/catalogos/SEGURIDAD/Elementos de seguridad 11-07-26.pdf", label: "Elementos de Seguridad" },
+{ pdf: "/catalogos/SEGURIDAD/Elementos de seguridad 31-12-26.pdf", label: "Elementos de Seguridad" },
 { href: "/filtros", label: "Filtros" },
 { href: "/Frenos", label: "Frenos" },  
 { pdf: "/catalogos/herramientas/Herramienta 30-09-26.pdf", label: "Herramientas" },
 { href: "/punta_eje", label: "Tren Delantero y Punta Eje" },
-{ pdf: "/catalogos/TANQUES/tanques 25-08-26.pdf", label: "Tanques" },
+{ pdf: "/catalogos/TANQUES/tanques 31-12-26.pdf", label: "Tanques" },
 { href: "/Pesados", label: "Pesados" },
 { href: "/Varios", label: "Accesorios varios" },
-{ pdf: "/catalogos/Vigia 31-07-26.pdf", label: "Vigia" }
+{ pdf: "/catalogos/Vigia 31-12-26.pdf", label: "Vigia" }
 ]
 
 export default function Sidebar() {

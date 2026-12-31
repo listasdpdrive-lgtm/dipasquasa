@@ -24,7 +24,7 @@ export default function Accesorios() {
      {
       img: "/PESADOS-JPG/bujetr.png",
       titulo: "BUJES DE TENSOR",
-      pdf: "/catalogos/PESADOS/bujes/Bujes de tensor 24-12-26.pdf",
+      pdf: "/catalogos/PESADOS/bujes/Bujes de tensor 31-12-26.pdf",
     },
    {
       img: "/PESADOS-JPG/bujes elastico.png",

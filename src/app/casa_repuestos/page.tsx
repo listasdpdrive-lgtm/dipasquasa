@@ -17,22 +17,22 @@ export default function CatalogosPage() {
   ]
 
   const cuadros = [
-    { img: "/accesorios.png", titulo: "ACCESORIOS", pdf: "/catalogos/ACCESORIOS/Accesorios  13-10-26.pdf" },
+    { img: "/accesorios.png", titulo: "ACCESORIOS", pdf: "/catalogos/ACCESORIOS/Accesorios  31-12-26.pdf" },
     { img: "/aire.png", titulo: "AIRE", link: "/Aire" },
     { img: "/image-cuadros/ast-pra.png", titulo: "AST-PRA", link: "/AST-PRA" },
     { img: "/buloneriaI.png", titulo: "BULONERÍA", link: "/Buloneria" },
     { img: "/image-cuadros/carrier-logo.png", titulo: "CARRIER", link: "/carrier" },
     { img: "/ELECTRICIDAD2.png", titulo: "ELECTRICIDAD", link: "/Electricidad" },
     { img: "/amarre.png", titulo: "ELEMENTOS DE AMARRE", link: "/Elemento_amarre" },
-    { img: "/seguridad.png", titulo: "ELEMENTOS DE SEGURIDAD", pdf: "/catalogos/SEGURIDAD/Elementos de seguridad 11-07-26.pdf" },
+    { img: "/seguridad.png", titulo: "ELEMENTOS DE SEGURIDAD", pdf: "/catalogos/SEGURIDAD/Elementos de seguridad 31-12-26.pdf" },
     { img: "/filtros/filtrosportada.png", titulo: "FILTROS", link: "/filtros" },
     { img: "/frenos.png", titulo: "FRENOS", link: "/Frenos" },
     { img: "/herramientas/herramientas.png", titulo: "HERRAMIENTAS", pdf: "/catalogos/herramientas/Herramienta 30-09-26.pdf" },
     { img: "/puntaeje/punta_eje.png", titulo: "TREN DELANTERO Y PUNTA DE EJE", link: "/punta_eje" },
-    { img: "/tanquesjpg/tanques2.png", titulo: "TANQUES", pdf: "/catalogos/TANQUES/tanques 25-08-26.pdf" },
+    { img: "/tanquesjpg/tanques2.png", titulo: "TANQUES", pdf: "/catalogos/TANQUES/tanques 31-12-26.pdf" },
     { img: "/PESADOS-JPG/pesadito.png", titulo: "PESADOS", link: "/Pesados" },
     { img: "/varios.png", titulo: "ACCESORIOS VARIOS", link: "/Varios" },
-    { img: "/image-cuadros/eevigis.png", titulo: "VIGIA", pdf: "/catalogos/Vigia 31-07-26.pdf" },
+    { img: "/image-cuadros/eevigis.png", titulo: "VIGIA", pdf: "/catalogos/Vigia 31-12-26.pdf" },
   ]
 
   useEffect(() => {7

@@ -20,7 +20,7 @@ export default function Accesorios() {
     {
       img: "/PESADOS-JPG/amortiguador.png",
       titulo: "AMORTIGUADORES Y ESTABILIZADORES",
-      pdf: "catalogos/PESADOS/Amortiguadores y estabalizadores 21-05-26.pdf",
+      pdf: "catalogos/PESADOS/Amortiguadores y estabalizadores 31-12-26.pdf",
     },
     {
       img: "/PESADOS-JPG/balancin_y_manota.png",
@@ -48,7 +48,7 @@ export default function Accesorios() {
     {
       img: "/PESADOS-JPG/arogiratorios.png",
       titulo: "AROS GIRATORIOS",
-      pdf: "/catalogos/PESADOS/aros/Aros giratorios 26-12-26.pdf",
+      pdf: "/catalogos/PESADOS/aros/Aros giratorios 31-12-26.pdf",
     },
     {
       img: "/PESADOS-JPG/ejes.png",
